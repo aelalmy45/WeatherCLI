@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 """
 Weather dashboard for Termux - reads data.json (produced by weather.py)
 and prints a styled terminal report using the `rich` library.
@@ -211,7 +213,7 @@ def day_position_bar(data, i, width=24):
     now = location_now(data)
     now_min = now.hour * 60 + now.minute
     is_day = sunrise_min <= now_min < sunset_min
-    now_icon = "[bold #FFF217]󰖨[/]" if is_day else "[bold #50B1FF][/]"
+    now_icon = "[bold #FFF217][/]" if is_day else "[bold #50B1FF]󰽢[/]"
 
     def pos(m):
         return min(width - 1, max(0, round(m / (24 * 60) * (width - 1))))
