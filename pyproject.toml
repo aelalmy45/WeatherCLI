@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weathercli"
-version = "1.0.0"
+version = "1.0.1"
 description = "A beautiful terminal weather dashboard powered by Open-Meteo"
 readme = "README.md"
 requires-python = ">=3.9"
