@@ -16,8 +16,8 @@ dependencies = [
 [project.scripts]
 weather = "cli:main"
 weather-fetch = "weather:main"
-weather-dashboard = "dashboard:main"
+weather-main = "main:main"
 weather-notify = "notify:main"
 
 [tool.setuptools]
-py-modules = ["weather", "dashboard", "notify", "cli"]
+py-modules = ["weather", "dashboard", "notify", "cli", "ui", "main"]

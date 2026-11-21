@@ -12,7 +12,7 @@ Usage:
 import argparse
 import sys
 
-import dashboard
+import ui
 import weather
 
 
@@ -49,7 +49,7 @@ def main():
         if not weather.main(fetch_args):
             sys.exit(1)
 
-    dashboard.main()
+    ui.main()
 
 
 if __name__ == "__main__":
