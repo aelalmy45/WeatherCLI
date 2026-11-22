@@ -26,7 +26,9 @@ A beautiful terminal weather dashboard built with Python and Rich.
 The project is split into small, independent scripts:
 
 - **`weather.py`** — fetches a 7-day forecast from [Open-Meteo](https://open-meteo.com/) (free, no API key needed) and saves it to `data.json`. Only needs to run once a day.
-- **`dashboard.py`** — reads `data.json` and displays it. Safe to run any time; it always computes the current hour's conditions from the saved forecast.
+- **`dashboard.py`** - data loading, date/time helpers, and forecast lookup functions.
+- **`ui.py`** - builds and displays the terminal panels and forecast tables.
+- **`main.py`** - launches the dashboard display through `ui.main()`.
 - **`notify.py`** — sends an Android notification with the current conditions. Optional, requires Termux:API.
 - **`cli.py`** — a single `weather` command that fetches and then displays (installed by pip/pipx, see below).
 
@@ -85,7 +87,7 @@ This installs four commands:
 
 - `weather` — fetch, then display the dashboard
 - `weather-fetch` — fetch only (same as `python weather.py`)
-- `weather-dashboard` — display only (same as `python main.py`)
+- `weather-main` — display only (same as `python main.py`)
 - `weather-notify` — send a notification (same as `python notify.py`)
 
 Note for installed (non-clone) usage: `data.json` is stored next to the
@@ -119,11 +121,11 @@ The wrapper scripts resolve their own location, so the scheduled jobs work no ma
 ```
 WeatherCLI/
 ├── weather.py         # fetches & saves the forecast (Open-Meteo + geocoding)
-├── dashboard.py       # displays the terminal dashboard
+├── dashboard.py       # data loading and forecast helpers
 ├── notify.py          # sends hourly notifications
 ├── cli.py             # combined `weather` command (fetch + display)
-├── ui.py
-├── main.py
+├── ui.py              # builds and displays panels and tables
+├── main.py            # launcher for the dashboard display
 ├── config.py          # your coordinates (gitignored, optional)
 ├── pyproject.toml     # packaging: pip/pipx installable
 ├── run_weather.sh     # wrapper script for job scheduling
