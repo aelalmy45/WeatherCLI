@@ -17,9 +17,3 @@ def test_find_index_3():
 
 def test_find_index_4():
     assert find_index([], "11:00") is None
-
-
-test_find_index_1()
-test_find_index_2()
-test_find_index_3()
-test_find_index_4()
